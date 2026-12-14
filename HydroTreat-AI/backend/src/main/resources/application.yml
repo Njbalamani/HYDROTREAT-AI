@@ -1,0 +1,87 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  error:
+    include-message: always
+    include-binding-errors: always
+
+spring:
+  application:
+    name: hydrotreat-ai
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/hydrotreat}
+    username: ${DB_USER:hydrotreat}
+    password: ${DB_PASSWORD:hydrotreat_dev_password}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 2
+      connection-timeout: 10000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+        default_batch_fetch_size: 50
+        query.in_clause_parameter_padding: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+hydrotreat:
+  jwt:
+    # Replace in every real deployment. Minimum 32 bytes for HS256.
+    secret: ${JWT_SECRET:hydrotreat-development-secret-change-me-0123456789}
+    ttl-seconds: ${JWT_TTL_SECONDS:3600}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:4173,http://localhost:3000}
+  seed:
+    demo-data: ${SEED_DEMO_DATA:true}
+    demo-password: ${DEMO_PASSWORD:HydroDemo!2026}
+  rate-limit:
+    requests-per-minute: ${RATE_LIMIT_PER_MINUTE:600}
+  ingestion:
+    retention-days: ${READING_RETENTION_DAYS:90}
+    max-readings-per-device-per-minute: ${MAX_READINGS_PER_MINUTE:600}
+    devices-offline-after-seconds: ${DEVICE_OFFLINE_AFTER_SECONDS:180}
+    device-health-check-ms: ${DEVICE_HEALTH_CHECK_MS:60000}
+    rollup-interval-ms: ${ROLLUP_INTERVAL_MS:600000}
+    retention-cron: ${RETENTION_CRON:0 15 3 * * *}
+  ai:
+    base-url: ${AI_SERVICE_URL:http://localhost:8000}
+    timeout-seconds: ${AI_TIMEOUT_SECONDS:20}
+  mqtt:
+    enabled: ${MQTT_ENABLED:false}
+    broker-url: ${MQTT_BROKER_URL:tcp://localhost:1883}
+    client-id: ${MQTT_CLIENT_ID:hydrotreat-backend}
+    username: ${MQTT_USERNAME:hydrotreat-backend}
+    password: ${MQTT_PASSWORD:backend_mqtt_dev_password}
+    topic-filter: ${MQTT_TOPIC_FILTER:hydrotreat/+/+/telemetry}
+    qos: ${MQTT_QOS:1}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,httpexchanges
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+  health:
+    mqtt:
+      enabled: false
+
+logging:
+  level:
+    root: INFO
+    com.hydrotreat.ai: INFO
+    org.springframework.security: WARN
+    org.flywaydb: INFO

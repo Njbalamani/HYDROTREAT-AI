@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" role="img" aria-labelledby="title desc">
+  <title id="title">HYDROTREAT AI hero banner</title>
+  <desc id="desc">Original futuristic water treatment facility artwork with an AI control core, cyan water systems, and a midnight navy anime-inspired atmosphere.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#030a1c"/>
+      <stop offset="0.45" stop-color="#071c3f"/>
+      <stop offset="1" stop-color="#092c4d"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="0.78" cy="0.42" r="0.48">
+      <stop offset="0" stop-color="#49f4ff" stop-opacity="0.34"/>
+      <stop offset="0.45" stop-color="#1a8cff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#031126" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9fdff"/>
+      <stop offset="0.45" stop-color="#23e8f3"/>
+      <stop offset="1" stop-color="#0b86e8"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9b8cff"/>
+      <stop offset="1" stop-color="#36f5d0"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13d8f0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#0756c9" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="tank" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e5f9a"/>
+      <stop offset="1" stop-color="#061a36"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#78e9ff" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <clipPath id="frame"><rect x="20" y="20" width="1560" height="720" rx="38"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect x="20" y="20" width="1560" height="720" rx="38" fill="url(#sky)"/>
+    <rect x="20" y="20" width="1560" height="720" rx="38" fill="url(#aura)"/>
+    <rect x="20" y="20" width="1560" height="720" fill="url(#grid)"/>
+
+    <g opacity="0.75" fill="#9ff8ff">
+      <circle cx="96" cy="112" r="2.2"/><circle cx="183" cy="82" r="1.5"/><circle cx="288" cy="133" r="2"/>
+      <circle cx="424" cy="90" r="1.6"/><circle cx="521" cy="155" r="2.2"/><circle cx="646" cy="78" r="1.4"/>
+      <circle cx="739" cy="128" r="1.8"/><circle cx="887" cy="89" r="2.1"/><circle cx="1014" cy="146" r="1.5"/>
+      <circle cx="1128" cy="92" r="2.3"/><circle cx="1247" cy="132" r="1.6"/><circle cx="1389" cy="86" r="2"/>
+      <circle cx="1472" cy="153" r="1.4"/>
+    </g>
+
+    <path d="M50 588c80-24 154-24 232 0s151 24 231 0 153-24 231 0 153 24 231 0 153-24 232 0 154 24 232 0v182H50z" fill="url(#water)"/>
+    <path d="M44 626c84-28 156-28 240 0s158 28 241 0 156-28 240 0 157 28 240 0 158-28 241 0 158 28 241 0 156-28 240 0" fill="none" stroke="#60efff" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M20 676c96-20 171-20 267 0s171 20 267 0 171-20 267 0 171 20 267 0 171-20 267 0 171 20 267 0" fill="none" stroke="#2a92ff" stroke-opacity="0.24" stroke-width="1.5"/>
+
+    <g opacity="0.32" fill="#58efff">
+      <circle cx="694" cy="328" r="94" filter="url(#soft)"/>
+      <circle cx="1218" cy="346" r="120" filter="url(#soft)"/>
+    </g>
+
+    <g transform="translate(830 188)">
+      <path d="M0 352h690" stroke="#64efff" stroke-opacity="0.28" stroke-width="2"/>
+      <g transform="translate(30 54)">
+        <ellipse cx="124" cy="292" rx="154" ry="30" fill="#03152d"/>
+        <path d="M-4 155h256v125c0 38-57 62-128 62S-4 318-4 280z" fill="url(#tank)" stroke="#4ae7ff" stroke-opacity="0.65" stroke-width="2"/>
+        <ellipse cx="124" cy="155" rx="128" ry="31" fill="#0a2f5e" stroke="#8cf8ff" stroke-opacity="0.85" stroke-width="2"/>
+        <path d="M12 198c35-18 61 18 96 0s62 18 97 0 32 11 47 4v78c-31 12-53-11-87 3s-54-13-88 1-48-3-65 2z" fill="#18d8f2" fill-opacity="0.18"/>
+        <path d="M0 278h256" stroke="#77f4ff" stroke-opacity="0.55" stroke-width="2"/>
+        <path d="M42 144V86h58v58M150 142V74h38v68" fill="none" stroke="#5eefff" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="71" cy="79" r="8" fill="#7ffbff" filter="url(#glow)"/>
+        <circle cx="169" cy="67" r="7" fill="#a69bff" filter="url(#glow)"/>
+      </g>
+
+      <g transform="translate(355 107)">
+        <ellipse cx="100" cy="235" rx="128" ry="26" fill="#03152d"/>
+        <path d="M-2 114h204v99c0 30-45 50-102 50S-2 243-2 213z" fill="url(#tank)" stroke="#58e6ff" stroke-opacity="0.7" stroke-width="2"/>
+        <ellipse cx="100" cy="114" rx="102" ry="25" fill="#0b366a" stroke="#9dfbff" stroke-opacity="0.8" stroke-width="2"/>
+        <path d="M26 145c24-12 42 12 66 0s43 12 67 0" fill="none" stroke="#3ff2ff" stroke-opacity="0.55" stroke-width="2"/>
+        <path d="M100 114V56M62 56h76" stroke="#7af8ff" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="100" cy="48" r="10" fill="#6efff6" filter="url(#glow)"/>
+      </g>
+
+      <g transform="translate(574 34)">
+        <circle cx="66" cy="66" r="48" fill="#071d3b" stroke="#8f7dff" stroke-width="2"/>
+        <circle cx="66" cy="66" r="29" fill="none" stroke="#4cf4e7" stroke-width="3" opacity="0.85"/>
+        <circle cx="66" cy="66" r="13" fill="#8ffcff" filter="url(#glow)"/>
+        <path d="M66 18v18M66 96v18M18 66h18M96 66h18M32 32l13 13M87 87l13 13M100 32L87 45M45 87L32 100" stroke="#a79cff" stroke-width="2" opacity="0.8"/>
+        <path d="M66 66L108 24M66 66L24 108M66 66L111 105" stroke="#3deaf4" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.6"/>
+      </g>
+
+      <path d="M254 150h98v88M456 182h118v82M538 278h104" fill="none" stroke="#4fe9ff" stroke-opacity="0.72" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#a2fcff">
+        <circle cx="254" cy="150" r="4"/><circle cx="352" cy="238" r="4"/><circle cx="456" cy="182" r="4"/><circle cx="574" cy="264" r="4"/>
+      </g>
+    </g>
+
+    <g transform="translate(86 100)">
+      <rect x="0" y="0" width="74" height="74" rx="20" fill="#08254a" stroke="#42e7f8" stroke-opacity="0.5"/>
+      <path d="M37 11c-8 12-21 26-21 42 0 14 10 24 21 24s21-10 21-24c0-16-13-30-21-42z" fill="url(#cyan)"/>
+      <path d="M27 47h7l4-10 5 20 4-10h5" fill="none" stroke="#06203d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <text x="88" y="246" fill="#c9fbff" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="6">WATER INTELLIGENCE PLATFORM</text>
+    <text x="86" y="344" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="1">HYDROTREAT</text>
+    <text x="88" y="430" fill="url(#cyan)" font-family="Segoe UI, Arial, sans-serif" font-size="94" font-weight="900" letter-spacing="8">AI</text>
+    <text x="92" y="482" fill="#a7bfd9" font-family="Segoe UI, Arial, sans-serif" font-size="23">Purification monitoring · Predictive intelligence · Environmental control</text>
+
+    <g transform="translate(90 535)">
+      <g transform="translate(0 0)">
+        <rect width="238" height="58" rx="14" fill="#0a2242" stroke="#2bdcf1" stroke-opacity="0.45"/>
+        <circle cx="30" cy="29" r="8" fill="#3ef4d7" filter="url(#glow)"/>
+        <text x="50" y="25" fill="#dffcff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">LIVE TELEMETRY</text>
+        <text x="50" y="43" fill="#789dbd" font-family="Segoe UI, Arial, sans-serif" font-size="11">MQTT · HTTP · WebSocket</text>
+      </g>
+      <g transform="translate(256 0)">
+        <rect width="238" height="58" rx="14" fill="#0a2242" stroke="#8f7dff" stroke-opacity="0.45"/>
+        <circle cx="30" cy="29" r="8" fill="#9f91ff" filter="url(#glow)"/>
+        <text x="50" y="25" fill="#dffcff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">ADVISORY AI</text>
+        <text x="50" y="43" fill="#789dbd" font-family="Segoe UI, Arial, sans-serif" font-size="11">5 prediction workflows</text>
+      </g>
+      <g transform="translate(512 0)">
+        <rect width="238" height="58" rx="14" fill="#0a2242" stroke="#3ef4d7" stroke-opacity="0.45"/>
+        <circle cx="30" cy="29" r="8" fill="#3ef4d7" filter="url(#glow)"/>
+        <text x="50" y="25" fill="#dffcff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">HUMAN REVIEW</text>
+        <text x="50" y="43" fill="#789dbd" font-family="Segoe UI, Arial, sans-serif" font-size="11">No automatic control</text>
+      </g>
+    </g>
+
+    <g transform="translate(1248 560)">
+      <circle cx="68" cy="68" r="68" fill="none" stroke="#3bdcf5" stroke-opacity="0.25"/>
+      <circle cx="68" cy="68" r="49" fill="none" stroke="#9d8cff" stroke-opacity="0.28" stroke-dasharray="8 10"/>
+      <path d="M68 22v18M68 96v18M22 68h18M96 68h18" stroke="#6ff8ff" stroke-width="2"/>
+      <circle cx="68" cy="68" r="4" fill="#9bfcff"/>
+    </g>
+
+    <g transform="translate(1140 104)">
+      <rect width="306" height="90" rx="18" fill="#061b37" stroke="#44e7ff" stroke-opacity="0.35"/>
+      <text x="22" y="29" fill="#6d93b4" font-family="Consolas, monospace" font-size="12">PLANT / RWP-01</text>
+      <text x="22" y="53" fill="#dffcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Riverside Reclamation</text>
+      <text x="22" y="75" fill="#3ef4d7" font-family="Consolas, monospace" font-size="12">SYNTHETIC DEMONSTRATOR</text>
+    </g>
+  </g>
+  <rect x="20" y="20" width="1560" height="720" rx="38" fill="none" stroke="#35dff4" stroke-opacity="0.35" stroke-width="2"/>
+</svg>

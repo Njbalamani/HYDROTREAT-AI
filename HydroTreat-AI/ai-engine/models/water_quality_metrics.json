@@ -1,0 +1,18 @@
+{
+  "model": "hydrotreat-water-quality-mlp",
+  "version": "1.0.0",
+  "tasks": [
+    "cod_out_mg_l",
+    "bod_out_mg_l",
+    "tss_out_mg_l",
+    "ammonia_n_out_mg_l",
+    "ph_out"
+  ],
+  "holdout_mae": {
+    "cod_out_mg_l": 4.0991,
+    "bod_out_mg_l": 1.9936,
+    "tss_out_mg_l": 2.4206,
+    "ammonia_n_out_mg_l": 0.6866,
+    "ph_out": 0.0967
+  }
+}

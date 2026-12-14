@@ -1,0 +1,30 @@
+{
+  "description": "Synthetic example telemetry for demonstration only",
+  "plantCode": "RWP-01",
+  "recordedAt": "2026-12-14T00:00:00Z",
+  "synthetic": true,
+  "devices": [
+    {
+      "deviceKey": "htk_simulator01",
+      "sensorTags": ["SEN-TEMP-AER", "SEN-DO-AER1", "SEN-DO-AER2", "SEN-ENERGY"],
+      "readings": [
+        {"sensorTag": "SEN-TEMP-AER", "value": 21.42, "unit": "C"},
+        {"sensorTag": "SEN-DO-AER1", "value": 2.31, "unit": "mg/L"},
+        {"sensorTag": "SEN-DO-AER2", "value": 2.02, "unit": "mg/L"},
+        {"sensorTag": "SEN-ENERGY", "value": 1278.4, "unit": "kWh"}
+      ]
+    },
+    {
+      "deviceKey": "htk_edge02",
+      "sensorTags": ["SEN-PH-INLET", "SEN-PH-EFF", "SEN-TURB-EFF", "SEN-COD-IN", "SEN-COD-EFF"],
+      "readings": [
+        {"sensorTag": "SEN-PH-INLET", "value": 7.24, "unit": "pH"},
+        {"sensorTag": "SEN-PH-EFF", "value": 7.06, "unit": "pH"},
+        {"sensorTag": "SEN-TURB-EFF", "value": 6.18, "unit": "NTU"},
+        {"sensorTag": "SEN-COD-IN", "value": 426.0, "unit": "mg/L"},
+        {"sensorTag": "SEN-COD-EFF", "value": 23.2, "unit": "mg/L"}
+      ]
+    }
+  ],
+  "disclaimer": "Synthetic demonstration data. Not measured plant data and not suitable for regulatory or scientific validation."
+}

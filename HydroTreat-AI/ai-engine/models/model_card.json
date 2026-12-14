@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-13T13:25:55.934533+00:00",
+  "version": "1.0.0",
+  "rows": 9000,
+  "data_source": "deterministic synthetic generator",
+  "water_quality": {
+    "model": "hydrotreat-water-quality-mlp",
+    "version": "1.0.0",
+    "tasks": [
+      "cod_out_mg_l",
+      "bod_out_mg_l",
+      "tss_out_mg_l",
+      "ammonia_n_out_mg_l",
+      "ph_out"
+    ],
+    "holdout_mae": {
+      "cod_out_mg_l": 4.0991,
+      "bod_out_mg_l": 1.9936,
+      "tss_out_mg_l": 2.4206,
+      "ammonia_n_out_mg_l": 0.6866,
+      "ph_out": 0.0967
+    }
+  },
+  "performance": {
+    "model": "hydrotreat-performance-rf",
+    "version": "1.0.0",
+    "holdout_mae": {
+      "cod_removal_pct": 1.061,
+      "bod_removal_pct": 1.243,
+      "tss_removal_pct": 1.149,
+      "performance_index": 0.702
+    }
+  },
+  "anomaly": {
+    "model": "hydrotreat-anomaly-iforest",
+    "version": "1.0.0",
+    "training_rows": 9000,
+    "score_p95": 0.53193,
+    "score_p99": 0.58118
+  },
+  "discharge_risk": {
+    "model": "hydrotreat-discharge-risk-rf",
+    "version": "1.0.0",
+    "holdout_auc": 0.9815
+  },
+  "trend": {
+    "model": "hydrotreat-trend-ridge",
+    "version": "1.0.0",
+    "holdout_mae": {
+      "future_cod_60_mg_l_mae": 4.9114
+    }
+  }
+}

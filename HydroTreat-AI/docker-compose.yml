@@ -1,0 +1,118 @@
+﻿name: hydrotreat-ai
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: hydrotreat
+      POSTGRES_USER: hydrotreat
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-hydrotreat_dev_password}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hydrotreat -d hydrotreat"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    volumes:
+      - ./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data
+    ports:
+      - "1883:1883"
+    restart: unless-stopped
+
+  ai-engine:
+    build:
+      context: ./ai-engine
+    environment:
+      HYDROTREAT_MODEL_DIR: /app/models
+      HYDROTREAT_AUTO_TRAIN: "true"
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/hydrotreat
+      DB_USER: hydrotreat
+      DB_PASSWORD: ${DB_PASSWORD:-hydrotreat_dev_password}
+      JWT_SECRET: ${JWT_SECRET:-hydrotreat-development-secret-change-me-0123456789}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-HydroDemo!2026}
+      SEED_DEMO_DATA: "true"
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173,http://localhost:4173}
+      AI_SERVICE_URL: http://ai-engine:8000
+      MQTT_ENABLED: "true"
+      MQTT_BROKER_URL: tcp://mosquitto:1883
+      MQTT_USERNAME: ${MQTT_USERNAME:-hydrotreat-backend}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:-backend_mqtt_dev_password}
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+      ai-engine:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  simulator:
+    build:
+      context: ./integrations/simulator
+    command: ["python", "simulate.py", "--mqtt", "--interval", "15"]
+    environment:
+      BACKEND_URL: http://backend:8080
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+      SIM_INTERVAL_SECONDS: "15"
+      PLANT_CODE: RWP-01
+    depends_on:
+      - backend
+      - mosquitto
+    profiles: ["simulator"]
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  redis-data:
+  mosquitto-data:
+
